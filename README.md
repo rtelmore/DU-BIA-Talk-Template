@@ -4,6 +4,8 @@ A [Quarto](https://quarto.org) [revealjs](https://quarto.org/docs/presentations/
 
 Every talk gets DU colors, the Daniels logo, and a consistent layout. Sports analytics talks can switch on the **DU Sports Analytics Lab (DUSAL)** branding with one flag.
 
+**Live demo:** the rendered example talk (`index.qmd`, default DU / BIA branding) is at <https://datacolorado.com/talks/du_template.html>. Ryan hosts his website on Netlify, so this demo is the rendered `index.html` copied onto that site rather than published with GitHub Pages. The GitHub Pages steps below are the standard route for any talk repo.
+
 | Default (DU / BIA) | Sports (DU / BIA + DUSAL) |
 |---|---|
 | Daniels logo across the top of the cover slide | Round DUSAL logo on the cover slide |
@@ -205,6 +207,50 @@ https://<owner>.github.io/<talk-repo>/
 ```
 
 > **Private repos:** GitHub Pages from a private repository needs a paid GitHub plan (Pro, Team, or Enterprise). On a free account, make the talk repo public. Even when the repo is private, the published Pages site itself is public unless your organization's Enterprise plan restricts Pages access.
+
+### Walkthrough: publishing the example talk in this repo
+
+These steps publish the rendered `index.qmd` in this template repo as a live demo. They're the same steps you'd follow in any talk repo made from the template.
+
+1. **Commit and push everything to `main`**, including `.github/workflows/publish.yml`:
+
+   ```bash
+   git add -A
+   git commit -m "Add talk template"
+   git push origin main
+   ```
+
+2. **Preview it locally** to check it looks right (optional):
+
+   ```bash
+   quarto preview          # or: quarto preview --profile sports
+   ```
+
+3. **Publish to the `gh-pages` branch** from the repo folder:
+
+   ```bash
+   quarto publish gh-pages          # or: quarto publish gh-pages --profile sports
+   ```
+
+   Quarto asks you to confirm the destination, renders `index.qmd`, creates the `gh-pages` branch, pushes the rendered site to it, and opens the URL in your browser. Your `main` branch isn't touched.
+
+4. **Commit the `_publish.yml` file** Quarto just created. It records where the talk is published:
+
+   ```bash
+   git add _publish.yml
+   git commit -m "Record GitHub Pages destination"
+   git push origin main
+   ```
+
+5. **Check the Pages setting** on GitHub under **Settings → Pages**. **Source** should be **Deploy from a branch**, with branch `gh-pages` and folder `/ (root)`. If it isn't set already, set it and click **Save**.
+
+6. **Open the talk** at `https://<owner>.github.io/<repo>/`. A first publish can take a minute or two to appear.
+
+7. **Updating it later.** Either run `quarto publish gh-pages` again, or just push to `main` and let the GitHub Action republish it (see Option 2 below).
+
+> **Custom domains:** if your `<owner>.github.io` site uses a custom domain, GitHub serves project sites under that domain (for example `https://example.com/<repo>/`). That only works when the custom domain is itself hosted on GitHub Pages. If your site is hosted elsewhere (Netlify, for example), copy the rendered `_site/index.html` onto that site instead. It's a single self-contained file, so nothing else is needed.
+
+> **Note for the template repo itself:** the Action skips repositories marked as a template. Once you tick **Settings → Template repository**, updates to this repo's demo need `quarto publish gh-pages` (step 3). Talk repos created from the template aren't templates, so the Action works there.
 
 ### Option 1: publish from your computer
 
