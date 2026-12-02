@@ -53,3 +53,16 @@ rsconnect/
 src/*.o
 src/*.so
 src/*.dll
+
+# Quarto build output and caches
+/_site/
+/.quarto/
+*_files/
+*.quarto_ipynb
+
+# Stray single-file renders (e.g. `quarto render index.qmd` outside the project)
+/index.html
+
+# OS / editor clutter
+.DS_Store
+.ipynb_checkpoints/

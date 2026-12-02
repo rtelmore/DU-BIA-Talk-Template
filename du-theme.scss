@@ -1,0 +1,137 @@
+/*-- scss:defaults --*/
+
+// DU / Daniels College of Business brand colors
+// https://daniels.du.edu/ocm/brand-toolkit/
+$du-crimson: #BA0C2F;
+$du-maroon:  #8A1538;
+$du-gold:    #A89968;
+$du-gray-dark:   #303030;
+$du-gray-medium: #53565A;
+$du-gray-light:  #D6D2C4;
+
+$body-bg: #ffffff;
+$body-color: $du-gray-dark;
+$link-color: $du-crimson;
+
+$presentation-heading-color: $du-crimson;
+$presentation-heading-font: "Helvetica Neue", Helvetica, Arial, sans-serif;
+$presentation-font-size-root: 32px;
+
+$code-block-bg: #f5f4f0;
+
+/*-- scss:rules --*/
+
+.reveal .slide h1,
+.reveal .slide h2 {
+  color: $du-crimson;
+  border-bottom: 3px solid $du-gold;
+  padding-bottom: 0.2em;
+  margin-bottom: 0.5em;
+}
+
+.reveal .slide h3 {
+  color: $du-maroon;
+}
+
+.reveal #title-slide h1 {
+  border-bottom: none;
+  color: $du-crimson;
+}
+
+.reveal #title-slide {
+  text-align: center;
+}
+
+.reveal #title-slide .subtitle {
+  color: $du-gray-medium;
+  font-size: 1.4em;
+}
+
+.reveal blockquote {
+  border-left: 6px solid $du-gold;
+  background: #faf9f6;
+  padding: 0.4em 0.8em;
+  font-style: normal;
+}
+
+.reveal strong {
+  color: $du-maroon;
+}
+
+.reveal table th {
+  background-color: $du-crimson;
+  color: white;
+}
+
+.reveal table tr:nth-child(even) {
+  background-color: #f5f4f0;
+}
+
+.reveal .slide-number {
+  color: $du-gray-medium;
+}
+
+// Quarto injects its own `.reveal .footer { font-size: 18px; }` in a late
+// inline <style> block, which ties on specificity with a plain `.reveal
+// .footer` rule and wins on source order. Bump specificity (and use
+// !important as a safety net) so our smaller size actually sticks.
+.reveal .footer.footer-default {
+  color: $du-gray-medium !important;
+  font-size: 12px !important;
+}
+
+// Same late-injected-style issue as .footer above: Quarto sets
+// `.reveal .slide-logo { max-height: 2.2rem; }` after the theme stylesheet.
+// !important is the simplest way to win since there's no second class to
+// hook onto for extra specificity here.
+.reveal .slide-logo {
+  max-height: 1.4rem !important;
+}
+
+.section-slide h1 {
+  color: $du-crimson;
+}
+
+// Section-divider slides use a dark crimson background-color;
+// reveal.js tags these `.has-dark-background` — force light text/rule there
+// instead of the crimson-on-crimson default, which is invisible.
+.reveal .slide.has-dark-background h1,
+.reveal .slide.has-dark-background h2,
+.reveal .slide.has-dark-background h3 {
+  color: #ffffff;
+  border-bottom-color: $du-gold;
+}
+
+// reveal.js also tags the outer `.reveal` element `.has-dark-background`
+// while a dark slide is showing; the footer lives there (outside the slide),
+// and needs !important to beat the footer rule above.
+.reveal.has-dark-background .footer.footer-default,
+.reveal.has-dark-background .slide-number {
+  color: rgba(255, 255, 255, 0.75) !important;
+}
+
+// Cover-slide logo (Daniels by default, round DUSAL with the sports
+// profile). The image itself is attached in _quarto.yml / _quarto-sports.yml
+// via `title-slide-attributes` (data-background-image), pinned to the top
+// center; this padding pushes the centered title block down so the two
+// don't overlap.
+.reveal #title-slide {
+  padding-top: 4.5em;
+}
+
+// Closing slide (`## {.closing-slide}`): round logo centered, no heading rule.
+.reveal .slide.closing-slide {
+  text-align: center;
+
+  h2 {
+    border-bottom: none;
+  }
+
+  // Fit both the square DUSAL logo and the wide Daniels logo.
+  img {
+    max-height: 35vh;
+    max-width: 60%;
+    width: auto !important;
+    height: auto;
+  }
+}

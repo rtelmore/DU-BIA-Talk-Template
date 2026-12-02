@@ -1,0 +1,36 @@
+# Project configuration for a DU / BIA research talk.
+#
+# Everything shared by every talk built from this template lives here:
+# the revealjs format, the DU theme, and the Daniels logo. Talk-specific
+# details (title, author, date) go in index.qmd.
+#
+# Sports talks: the DU Sports Analytics Lab (DUSAL) branding lives in
+# _quarto-sports.yml. Turn it on for one render with
+#   quarto render --profile sports
+# or make it the default for this talk by uncommenting the two lines below.
+
+# profile:
+#   default: sports
+
+project:
+  type: default
+  output-dir: _site
+  render:
+    - index.qmd
+
+format:
+  revealjs:
+    theme: [default, du-theme.scss]
+    logo: logos/du-daniels-logo-horizontal-3-clr-rgb.jpg
+    footer: "Ryan Elmore | Business Information & Analytics"
+    slide-number: false
+    progress: false
+    embed-resources: true
+    transition: fade
+
+# Cover slide: Daniels logo across the top (replaced by the round DUSAL
+# logo when the sports profile is active).
+title-slide-attributes:
+  data-background-image: logos/du-daniels-logo-horizontal-3-clr-rgb.jpg
+  data-background-size: 45%
+  data-background-position: 50% 8%

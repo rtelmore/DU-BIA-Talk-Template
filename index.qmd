@@ -1,0 +1,85 @@
+---
+title: "Talk Title"
+subtitle: "Subtitle"
+author: "Ryan Elmore &nbsp;|&nbsp; Ryan.Elmore@du.edu"
+---
+
+<!--
+DU / BIA branded revealjs talk. Shared settings (theme, logos, footer) are in
+_quarto.yml; this file only needs the talk's own title, author, and slides.
+
+- Daniels logo: bottom-right of every slide and across the top of the cover.
+- Sports talk? Render with the DUSAL profile, which swaps the cover logo,
+  footer, and closing-slide logo for the DU Sports Analytics Lab versions:
+    quarto preview --profile sports
+    quarto render  --profile sports
+  (or uncomment `profile: default: sports` in _quarto.yml).
+- Content that should only appear in sports talks goes in a
+  `::: {.content-visible when-profile="sports"}` block (see the closing slide).
+- Pause a slide by wrapping it in an HTML comment rather than deleting it.
+- Preview: quarto preview     Render: quarto render     Output: _site/index.html
+-->
+
+# Section Divider {background-color="#BA0C2F"}
+
+::: {.notes}
+Crimson section divider. Delete if the talk is short enough not to need sections.
+:::
+
+## Bullet Slide
+
+- A plain, declarative point
+- A point with **emphasis** (renders in DU maroon)
+- A point with a number inline: 1,270+ citations
+
+> A blockquote for the takeaway line (gold rule on the left).
+
+::: {.notes}
+Speaker notes go here. Press `s` during the talk for speaker view.
+:::
+
+## Two Columns {.smaller}
+
+::: columns
+::: {.column width="40%"}
+- Left column
+- Swap in a figure with `![](path/to/figure.png)`
+- Widths are set per column and should add to 100%
+:::
+::: {.column width="60%" .fragment}
+- Text on the right
+- `.fragment` on this column makes the text appear on the next click
+- `{.smaller}` shrinks the font on dense slides
+:::
+:::
+
+::: {.notes}
+Two-column layout with a fragment reveal.
+:::
+
+## Table Slide
+
+| Item     | Year 1 | Year 5 |
+|----------|-------:|-------:|
+| Students |      6 |     15 |
+| Papers   |      1 |    4–5 |
+
+::: {.notes}
+Table headers render in DU crimson; even rows get a light stripe.
+:::
+
+## Thank You {.closing-slide .nostretch}
+
+::: {.content-visible when-profile="sports"}
+![](logos/dusal-logo-circle-transparent.png){fig-align="center" fig-alt="DU Sports Analytics Lab logo"}
+:::
+
+::: {.content-hidden when-profile="sports"}
+![](logos/du-daniels-logo-horizontal-3-clr-rgb.jpg){fig-align="center" fig-alt="Daniels College of Business, University of Denver logo"}
+:::
+
+Ryan.Elmore@du.edu
+
+::: {.notes}
+Closing slide: Daniels logo by default, round DUSAL logo with the sports profile.
+:::
