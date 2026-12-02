@@ -1,0 +1,50 @@
+# Render the talk and publish it to GitHub Pages (gh-pages branch) on every
+# push to main. See "Publishing to GitHub Pages" in README.md.
+#
+# One-time setup: run `quarto publish gh-pages` locally once. That creates
+# the gh-pages branch and _publish.yml; commit _publish.yml. Until the
+# gh-pages branch exists this workflow skips publishing instead of failing.
+#
+# Sports talk: uncomment `profile: default: sports` in _quarto.yml so the
+# DUSAL branding is used here too.
+
+name: Publish talk
+
+on:
+  workflow_dispatch:
+  push:
+    branches: main
+
+permissions:
+  contents: write
+
+jobs:
+  build-deploy:
+    runs-on: ubuntu-latest
+    # Don't try to publish the template repository itself.
+    if: ${{ !github.event.repository.is_template }}
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Check for gh-pages branch
+        id: ghpages
+        run: |
+          if git ls-remote --exit-code --heads origin gh-pages > /dev/null; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::No gh-pages branch yet. Run 'quarto publish gh-pages' locally once, then push again."
+          fi
+
+      - name: Set up Quarto
+        if: steps.ghpages.outputs.exists == 'true'
+        uses: quarto-dev/quarto-actions/setup@v2
+
+      - name: Render and publish to gh-pages
+        if: steps.ghpages.outputs.exists == 'true'
+        uses: quarto-dev/quarto-actions/publish@v2
+        with:
+          target: gh-pages
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
